@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConLang Creator - Создание искусственных языков</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="#">ConLang Creator</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('home')">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('languages')">Языки</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('create-language')">Создать язык</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- Главная страница -->
+            <section id="home" class="content-section">
+                <div class="jumbotron">
+                    <h1 class="display-4">Добро пожаловать в ConLang Creator!</h1>
+                    <p class="lead">Инструмент для создания искусственных языков для ваших книг и творческих проектов.</p>
+                    <hr class="my-4">
+                    <p>Создавайте уникальные слова, грамматику, письменность и многое другое.</p>
+                    <button class="btn btn-primary btn-lg" onclick="showSection('create-language')">Начать создание языка</button>
+                </div>
+            </section>
+
+            <!-- Список языков -->
+            <section id="languages" class="content-section d-none">
+                <h2>Мои языки</h2>
+                <div id="languages-list">
+                    <!-- Здесь будут отображаться языки -->
+                </div>
+            </section>
+
+            <!-- Создание языка -->
+            <section id="create-language" class="content-section d-none">
+                <h2>Создание нового языка</h2>
+                <form id="language-form">
+                    <div class="mb-3">
+                        <label for="language-name" class="form-label">Название языка</label>
+                        <input type="text" class="form-control" id="language-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="language-type" class="form-label">Тип языка</label>
+                        <select class="form-select" id="language-type">
+                            <option value="isolating">Изолирующий</option>
+                            <option value="agglutinative">Агглютинативный</option>
+                            <option value="fusional">Фузиональный</option>
+                            <option value="polysynthetic">Полисинтетический</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="language-description" class="form-label">Описание</label>
+                        <textarea class="form-control" id="language-description" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Создать язык</button>
+                </form>
+            </section>
+
+            <!-- Детали языка -->
+            <section id="language-details" class="content-section d-none">
+                <h2 id="current-language-name">Детали языка</h2>
+                <nav>
+                    <div class="nav nav-tabs" id="language-tab" role="tablist">
+                        <button class="nav-link active" id="words-tab" data-bs-toggle="tab" data-bs-target="#words" type="button">Слова</button>
+                        <button class="nav-link" id="grammar-tab" data-bs-toggle="tab" data-bs-target="#grammar" type="button">Грамматика</button>
+                        <button class="nav-link" id="writing-tab" data-bs-toggle="tab" data-bs-target="#writing" type="button">Письменность</button>
+                    </div>
+                </nav>
+                <div class="tab-content" id="language-tabContent">
+                    <!-- Вкладка слов -->
+                    <div class="tab-pane fade show active" id="words" role="tabpanel">
+                        <h3 class="mt-3">Словарь</h3>
+                        <form id="word-form">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label for="new-word" class="form-label">Слово</label>
+                                    <input type="text" class="form-control" id="new-word" placeholder="Введите слово">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="word-translation" class="form-label">Перевод</label>
+                                    <input type="text" class="form-control" id="word-translation" placeholder="Перевод">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="word-pos" class="form-label">Часть речи</label>
+                                    <select class="form-select" id="word-pos">
+                                        <option value="noun">Существительное</option>
+                                        <option value="verb">Глагол</option>
+                                        <option value="adjective">Прилагательное</option>
+                                        <option value="adverb">Наречие</option>
+                                        <option value="pronoun">Местоимение</option>
+                                        <option value="preposition">Предлог</option>
+                                        <option value="conjunction">Союз</option>
+                                        <option value="interjection">Междометие</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="word-definition" class="form-label">Определение</label>
+                                    <input type="text" class="form-control" id="word-definition" placeholder="Определение">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-2">Добавить слово</button>
+                        </form>
+                        <div class="mt-3">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Слово</th>
+                                        <th>Перевод</th>
+                                        <th>Часть речи</th>
+                                        <th>Определение</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="words-table-body">
+                                    <!-- Слова будут добавляться здесь -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка грамматики -->
+                    <div class="tab-pane fade" id="grammar" role="tabpanel">
+                        <h3 class="mt-3">Грамматика</h3>
+                        <form id="grammar-form">
+                            <div class="mb-3">
+                                <label for="phonology" class="form-label">Фонология</label>
+                                <textarea class="form-control" id="phonology" rows="3" placeholder="Опишите звуковую систему языка"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="morphology" class="form-label">Морфология</label>
+                                <textarea class="form-control" id="morphology" rows="3" placeholder="Опишите формообразование"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="syntax" class="form-label">Синтаксис</label>
+                                <textarea class="form-control" id="syntax" rows="3" placeholder="Опишите порядок слов и структуру предложений"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Сохранить грамматику</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Вкладка письменности -->
+                    <div class="tab-pane fade" id="writing" role="tabpanel">
+                        <h3 class="mt-3">Письменная система</h3>
+                        <form id="writing-system-form">
+                            <div class="mb-3">
+                                <label for="writing-type" class="form-label">Тип письменности</label>
+                                <select class="form-select" id="writing-type">
+                                    <option value="alphabet">Алфавит</option>
+                                    <option value="abjad">Абджад</option>
+                                    <option value="abugida">Абугида</option>
+                                    <option value="syllabary">Силлабарий</option>
+                                    <option value="logography">Логография</option>
+                                    <option value="featural">Фичурная система</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="writing-description" class="form-label">Описание системы</label>
+                                <textarea class="form-control" id="writing-description" rows="3" placeholder="Опишите особенности письменной системы"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="sample-text" class="form-label">Пример текста</label>
+                                <textarea class="form-control" id="sample-text" rows="4" placeholder="Пример текста на созданной письменности"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Сохранить письменную систему</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

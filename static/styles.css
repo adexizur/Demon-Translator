@@ -1,0 +1,121 @@
+/* Стили для ConLang Creator */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --accent-color: #e74c3c;
+  --light-bg: #ecf0f1;
+  --dark-bg: #34495e;
+  --text-light: #ffffff;
+  --text-dark: #2c3e50;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: var(--text-dark);
+}
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.jumbotron {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.content-section {
+  min-height: 500px;
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,.1);
+  transition: transform 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.language-card {
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: #2980b9;
+  border-color: #2980b9;
+}
+
+.btn-success {
+  background-color: #27ae60;
+  border-color: #27ae60;
+}
+
+.table th {
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+}
+
+.form-control, .form-select {
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+}
+
+.tab-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0 0 10px 10px;
+  border: 1px solid #dee2e6;
+  border-top: none;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: white;
+  border-bottom: 3px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.d-none {
+  display: none !important;
+}
+
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  
+  .row > div {
+    margin-bottom: 10px;
+  }
+}
